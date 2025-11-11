@@ -1,46 +1,46 @@
-# Astro Starter Kit: Basics
+# Astro Starter Kit: Básico
 
 ```sh
 pnpm create astro@latest -- --template basics
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> 🧑‍🚀 **¿Astronauta con experiencia?** Borra este archivo. ¡Diviértete!
 
-## 🚀 Project Structure
+## 🚀 Estructura del Proyecto
 
-Inside of your Astro project, you'll see the following folders and files:
+Dentro de tu proyecto Astro, verás las siguientes carpetas y archivos:
 
 ```text
 /
 ├── public/
 │   └── favicon.svg
 ├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+│   ├── assets
+│   │   └── astro.svg
+│   ├── components
+│   │   └── Welcome.astro
+│   ├── layouts
+│   │   └── Layout.astro
+│   └── pages
+│       └── index.astro
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Para aprender más sobre la estructura de carpetas de un proyecto Astro, consulta nuestra [guía sobre estructura de proyectos](https://docs.astro.build/es/basics/project-structure/).
 
-## 🧞 Commands
+## 🧞 Comandos
 
-All commands are run from the root of the project, from a terminal:
+Todos los comandos se ejecutan desde la raíz del proyecto, en una terminal:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+| Comando            | Acción                                                    |
+| :----------------- | :-------------------------------------------------------- |
+| `pnpm install`     | Instala las dependencias                                  |
+| `pnpm dev`         | Inicia el servidor de desarrollo en `localhost:4321`      |
+| `pnpm build`       | Construye el sitio de producción en `./dist/`             |
+| `pnpm preview`     | Previsualiza la build localmente antes de desplegar       |
+| `pnpm astro ...`   | Ejecuta comandos de la CLI como `astro add`, `astro check`|
+| `pnpm astro -- --help` | Obtén ayuda para usar la CLI de Astro                 |
 
-## 👀 Want to learn more?
+## 👀 ¿Quieres aprender más?
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Consulta la [documentación](https://docs.astro.build/es) o únete a nuestro [servidor de Discord](https://astro.build/chat).

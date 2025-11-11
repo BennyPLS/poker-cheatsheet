@@ -1,32 +1,59 @@
 ---
 const actions = [
-  { name: 'Check', description: 'Pass without betting', note: 'If there is a bet you cannot check — you must fold, call, or raise.' },
-  { name: 'Call', description: "Match another player's bet", note: '' },
-  { name: 'Raise', description: 'Increase the current bet', note: 'Announce the total amount after the raise.' },
-  { name: 'Fold', description: 'Give up your hand and leave the round', note: '' },
-];
+  {
+    name: 'Pasar',
+    description: 'Ceder sin apostar',
+    note: 'Si hay una apuesta no puedes pasar — debes retirarte, igualar o subir.',
+  },
+  {
+    name: 'Igualar',
+    description: 'Igualar la apuesta de otro jugador',
+    note: '',
+  },
+  {
+    name: 'Subir',
+    description: 'Incrementar la apuesta actual',
+    note: 'Anuncia el monto total después de la subida.',
+  },
+  {
+    name: 'Retirarse',
+    description: 'Abandonar la mano y salir de la ronda',
+    note: '',
+  },
+]
 ---
 
 <section class="mb-12">
-  <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">
-    Betting Actions
+  <h2
+    class="mb-6 text-2xl font-semibold tracking-tight text-gray-900 md:text-3xl dark:text-white"
+  >
+    Acciones de Apuesta
   </h2>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {actions.map(action => (
-      <div class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm dark:bg-gray-900 dark:border-gray-800">
-        <h3 class="text-lg font-semibold text-gray-900 mb-1 dark:text-white">{action.name}</h3>
-        <p class="text-gray-600 mb-2 dark:text-gray-300">{action.description}</p>
-        {action.note && (
-          <p class="text-sm text-gray-500 border-l border-gray-300 pl-3 mt-2 dark:text-gray-400 dark:border-gray-700">
-            {action.note}
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    {
+      actions.map((action) => (
+        <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <h3 class="mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+            {action.name}
+          </h3>
+          <p class="mb-2 text-gray-600 dark:text-gray-300">
+            {action.description}
           </p>
-        )}
-      </div>
-    ))}
+          {action.note && (
+            <p class="mt-2 border-l border-gray-300 pl-3 text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">
+              {action.note}
+            </p>
+          )}
+        </div>
+      ))
+    }
   </div>
-  <div class="mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 dark:bg-gray-900/60 dark:border-gray-800">
+  <div
+    class="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900/60"
+  >
     <p class="text-gray-700 dark:text-gray-300">
-      <span class="font-semibold">Important:</span> When a bet is raised, announce the total amount.
+      <span class="font-semibold">Importante:</span> Cuando una apuesta se sube,
+      anuncia el monto total.
     </p>
   </div>
 </section>

@@ -1,56 +1,62 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/Navigation.astro';
-import GameStages from '../components/GameStages.astro';
-import BettingActions from '../components/BettingActions.astro';
-import HandRankings from '../components/HandRankings.astro';
-import TieBreakRules from '../components/TieBreakRules.astro';
-import KickerExplanation from '../components/KickerExplanation.astro';
+import Layout from '../layouts/Layout.astro'
+import Navigation from '../components/Navigation.astro'
+import GameStages from '../components/GameStages.astro'
+import BettingActions from '../components/BettingActions.astro'
+import HandRankings from '../components/HandRankings.astro'
+import TieBreakRules from '../components/TieBreakRules.astro'
+import KickerExplanation from '../components/KickerExplanation.astro'
 ---
 
-<Layout title="Poker Cheatsheet | Quick Reference Guide">
-	<div class="min-h-screen">
-		<!-- Header -->
-		<header class="text-center py-12 px-4 bg-white border-b border-gray-200 dark:bg-gray-950 dark:border-gray-800">
-			<h1 class="text-4xl md:text-5xl font-semibold text-gray-900 mb-3 tracking-tight dark:text-white">
-				Poker Cheatsheet
-			</h1>
-			<p class="text-base md:text-lg text-gray-600 dark:text-gray-300">
-				A concise reference for Texas Hold'em Poker
-			</p>
-		</header>
+<Layout title="Guía de Póker | Referencia Rápida">
+  <div class="min-h-screen">
+    <!-- Header -->
+    <header
+      class="border-b border-gray-200 bg-white px-4 py-12 text-center dark:border-gray-800 dark:bg-gray-950"
+    >
+      <h1
+        class="mb-3 text-4xl font-semibold tracking-tight text-gray-900 md:text-5xl dark:text-white"
+      >
+        Guía de Póker
+      </h1>
+      <p class="text-base text-gray-600 md:text-lg dark:text-gray-300">
+        Referencia concisa para Texas Hold'em
+      </p>
+    </header>
 
-		<!-- Navigation -->
-		<Navigation />
+    <!-- Navigation -->
+    <Navigation />
 
-		<!-- Main Content -->
-		<main class="px-4 pb-10">
-			<div class="max-w-7xl mx-auto space-y-12">
-				<div id="stages">
-					<GameStages />
-				</div>
+    <!-- Main Content -->
+    <main class="px-4 pb-10">
+      <div class="mx-auto max-w-7xl space-y-12">
+        <div id="stages">
+          <GameStages />
+        </div>
 
-				<div id="betting">
-					<BettingActions />
-				</div>
+        <div id="betting">
+          <BettingActions />
+        </div>
 
-				<div id="rankings">
-					<HandRankings />
-				</div>
+        <div id="rankings">
+          <HandRankings />
+        </div>
 
-				<div id="tiebreaks">
-					<TieBreakRules />
-				</div>
+        <div id="tiebreaks">
+          <TieBreakRules />
+        </div>
 
-				<div id="kicker">
-					<KickerExplanation />
-				</div>
-			</div>
-		</main>
+        <div id="kicker">
+          <KickerExplanation />
+        </div>
+      </div>
+    </main>
 
-		<!-- Footer -->
-		<footer class="mt-8 text-center text-gray-500 text-sm border-t border-gray-200 py-8 px-4 dark:text-gray-400 dark:border-gray-800">
-			<p>Copyright © {new Date().getFullYear()} Poker Cheatsheet</p>
-		</footer>
-	</div>
+    <!-- Footer -->
+    <footer
+      class="mt-8 border-t border-gray-200 px-4 py-8 text-center text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400"
+    >
+      <p>Copyright © {new Date().getFullYear()} Guía de Póker</p>
+    </footer>
+  </div>
 </Layout>

@@ -1,60 +1,82 @@
 ---
-import { Sun, Moon } from '@lucide/astro';
+import { Sun, Moon } from '@lucide/astro'
 const links = [
-  { href: '#stages', label: 'Stages' },
-  { href: '#betting', label: 'Betting' },
-  { href: '#rankings', label: 'Hand Rankings' },
-  { href: '#tiebreaks', label: 'Tie-Breaks' },
+  { href: '#stages', label: 'Fases' },
+  { href: '#betting', label: 'Apuestas' },
+  { href: '#rankings', label: 'Clasificación' },
+  { href: '#tiebreaks', label: 'Desempates' },
   { href: '#kicker', label: 'Kicker' },
-];
+]
 ---
-<nav class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200 shadow-sm dark:bg-gray-900/80 dark:border-gray-800">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="flex items-center justify-between h-14">
-      <div class="font-semibold text-lg tracking-tight">Poker Cheatsheet</div>
+
+<nav
+  class="sticky top-0 z-40 border-b border-gray-200 bg-white/90 shadow-sm backdrop-blur dark:border-gray-800 dark:bg-gray-900/80"
+>
+  <div class="mx-auto max-w-7xl px-4">
+    <div class="flex h-14 items-center justify-between">
+      <div class="text-lg font-semibold tracking-tight">Guía de Póker</div>
       <div class="flex items-center gap-4">
         <ul class="flex items-center gap-6 text-sm">
-          {links.map(link => (
-            <li>
-              <a href={link.href} class="text-gray-600 hover:text-gray-900 transition-colors py-2 inline-block focus:outline-none focus:text-gray-900 dark:text-gray-300 dark:hover:text-white dark:focus:text-white">
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-block py-2 text-gray-600 transition-colors hover:text-gray-900 focus:text-gray-900 focus:outline-none dark:text-gray-300 dark:hover:text-white dark:focus:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
-        <button id="theme-toggle" class="rounded-md border border-gray-300 px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-400 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 flex items-center justify-center" aria-label="Toggle dark mode" aria-pressed="false">
-          <Moon class="moon-icon w-5 h-5 transition-colors dark:hidden" aria-hidden="true" />
-          <Sun class="sun-icon w-5 h-5 transition-colors hidden dark:inline" aria-hidden="true" />
+        <button
+          id="theme-toggle"
+          class="flex items-center justify-center rounded-md border border-gray-300 px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-gray-400 focus:outline-none dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+          aria-label="Alternar modo oscuro"
+          aria-pressed="false"
+        >
+          <Moon
+            class="moon-icon h-5 w-5 transition-colors dark:hidden"
+            aria-hidden="true"
+          />
+          <Sun
+            class="sun-icon hidden h-5 w-5 transition-colors dark:inline"
+            aria-hidden="true"
+          />
         </button>
       </div>
     </div>
   </div>
   <script is:inline>
-    (function(){
+    ;(function () {
       try {
-        const btn = document.getElementById('theme-toggle');
-        const root = document.documentElement;
+        const btn = document.getElementById('theme-toggle')
+        const root = document.documentElement
         const updateButton = () => {
-          const isDark = root.classList.contains('dark');
-          btn?.setAttribute('aria-pressed', String(isDark));
-          btn?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-        };
-        updateButton();
+          const isDark = root.classList.contains('dark')
+          btn?.setAttribute('aria-pressed', String(isDark))
+          btn?.setAttribute(
+            'aria-label',
+            isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+          )
+        }
+        updateButton()
         btn?.addEventListener('click', () => {
-          const willBeDark = !root.classList.contains('dark');
-          root.classList.toggle('dark', willBeDark);
-          localStorage.setItem('theme', willBeDark ? 'dark' : 'light');
-          updateButton();
-        });
-        const stored = localStorage.getItem('theme');
+          const willBeDark = !root.classList.contains('dark')
+          root.classList.toggle('dark', willBeDark)
+          localStorage.setItem('theme', willBeDark ? 'dark' : 'light')
+          updateButton()
+        })
+        const stored = localStorage.getItem('theme')
         if (!stored) {
-          const mq = window.matchMedia('(prefers-color-scheme: dark)');
+          const mq = window.matchMedia('(prefers-color-scheme: dark)')
           mq.addEventListener?.('change', (e) => {
-            root.classList.toggle('dark', e.matches);
-            updateButton();
-          });
+            root.classList.toggle('dark', e.matches)
+            updateButton()
+          })
         }
       } catch {}
-    })();
+    })()
   </script>
 </nav>
