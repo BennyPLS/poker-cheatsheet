@@ -33,6 +33,13 @@ const tieBreaks = [
   { hand: 'Escalera de Color', rule: 'Gana la carta superior más alta.' },
   { hand: 'Escalera Real', rule: 'Empate; el bote se divide.' },
 ]
+const bulletColors = [
+  'text-blue-500',
+  'text-green-600',
+  'text-purple-600',
+  'text-red-600',
+  'text-yellow-500',
+]
 ---
 
 <section class="mb-12">
@@ -80,7 +87,7 @@ const tieBreaks = [
 
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
     {
-      tieBreaks.map((tieBreak) => (
+      tieBreaks.map((tieBreak, idx) => (
         <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
           <h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-white">
             {tieBreak.hand}
@@ -88,6 +95,15 @@ const tieBreaks = [
           <p class="text-sm text-gray-600 dark:text-gray-300">
             {tieBreak.rule}
           </p>
+          <div class="mt-3 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+            <Dot
+              class={`h-4 w-4 ${bulletColors[idx % bulletColors.length]}`}
+              aria-hidden="true"
+            />
+            <span>
+              Consejo: Recuerda comparar carta por carta si hay empate.
+            </span>
+          </div>
         </div>
       ))
     }
