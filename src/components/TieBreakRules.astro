@@ -1,0 +1,45 @@
+---
+const tieBreaks = [
+  { hand: 'High Card', rule: 'Compare the highest card, then remaining cards in order (kickers).' },
+  { hand: 'One Pair', rule: 'Compare the value of the pair. If equal, compare the remaining cards (kickers).' },
+  { hand: 'Two Pair', rule: 'Compare the highest pair, then the second pair, then the final card (kicker).' },
+  { hand: 'Three of a Kind', rule: 'Compare the three matching cards. If tied, compare remaining cards (kickers).' },
+  { hand: 'Straight', rule: 'The straight with the higher top card wins.' },
+  { hand: 'Flush', rule: 'Compare the five cards from highest to lowest.' },
+  { hand: 'Full House', rule: 'Compare the three of a kind first. If tied, compare the pair.' },
+  { hand: 'Four of a Kind', rule: 'Compare the four matching cards, then the remaining card (kicker).' },
+  { hand: 'Straight Flush', rule: 'Higher top card wins.' },
+  { hand: 'Royal Flush', rule: 'Ties; pot is split.' },
+];
+---
+
+<section class="mb-12">
+  <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">Tie‑Break Rules</h2>
+
+  <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 mb-6 dark:bg-gray-900/60 dark:border-gray-800">
+    <h3 class="text-lg font-semibold text-gray-900 mb-3 dark:text-white">General Principles</h3>
+    <ul class="space-y-2 text-gray-700 text-sm dark:text-gray-300">
+      <li class="flex items-start gap-2">
+        <span class="text-gray-400 mt-1 dark:text-gray-500">•</span>
+        <span>Only the best <strong>five cards</strong> are considered.</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="text-gray-400 mt-1 dark:text-gray-500">•</span>
+        <span>Suits do <strong>not</strong> break ties.</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="text-gray-400 mt-1 dark:text-gray-500">•</span>
+        <span>If both players' best five cards are identical, the pot is split.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {tieBreaks.map(tieBreak => (
+      <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm dark:bg-gray-900 dark:border-gray-800">
+        <h3 class="text-base font-semibold text-gray-900 mb-1 dark:text-white">{tieBreak.hand}</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-300">{tieBreak.rule}</p>
+      </div>
+    ))}
+  </div>
+</section>

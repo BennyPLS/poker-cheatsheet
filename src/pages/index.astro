@@ -1,11 +1,56 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navigation from '../components/Navigation.astro';
+import GameStages from '../components/GameStages.astro';
+import BettingActions from '../components/BettingActions.astro';
+import HandRankings from '../components/HandRankings.astro';
+import TieBreakRules from '../components/TieBreakRules.astro';
+import KickerExplanation from '../components/KickerExplanation.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Poker Cheatsheet | Quick Reference Guide">
+	<div class="min-h-screen">
+		<!-- Header -->
+		<header class="text-center py-12 px-4 bg-white border-b border-gray-200 dark:bg-gray-950 dark:border-gray-800">
+			<h1 class="text-4xl md:text-5xl font-semibold text-gray-900 mb-3 tracking-tight dark:text-white">
+				Poker Cheatsheet
+			</h1>
+			<p class="text-base md:text-lg text-gray-600 dark:text-gray-300">
+				A concise reference for Texas Hold'em Poker
+			</p>
+		</header>
+
+		<!-- Navigation -->
+		<Navigation />
+
+		<!-- Main Content -->
+		<main class="px-4 pb-10">
+			<div class="max-w-7xl mx-auto space-y-12">
+				<div id="stages">
+					<GameStages />
+				</div>
+
+				<div id="betting">
+					<BettingActions />
+				</div>
+
+				<div id="rankings">
+					<HandRankings />
+				</div>
+
+				<div id="tiebreaks">
+					<TieBreakRules />
+				</div>
+
+				<div id="kicker">
+					<KickerExplanation />
+				</div>
+			</div>
+		</main>
+
+		<!-- Footer -->
+		<footer class="mt-8 text-center text-gray-500 text-sm border-t border-gray-200 py-8 px-4 dark:text-gray-400 dark:border-gray-800">
+			<p>Copyright © {new Date().getFullYear()} Poker Cheatsheet</p>
+		</footer>
+	</div>
 </Layout>
