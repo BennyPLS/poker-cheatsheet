@@ -1,44 +1,39 @@
 ---
-import {Dot} from '@lucide/astro';
+import { Dot } from '@lucide/astro';
 const stages = [
-    {num: 1, title: 'Set up', details: ['Move dealer button clockwise', 'Shuffle cards']},
-    {
-        num: 2,
-        title: 'Blinds',
-        details: ['Dealer button determines positions', 'Big blind = full bet', 'Small blind = half bet']
-    },
-    {num: 3, title: 'Deal', details: ['Each player gets 2 private cards (one at a time, clockwise)']},
-    {num: 4, title: 'Pre-Flop', details: ['Action starts left of big blind', 'Call / Raise to stay, Fold to leave']},
-    {num: 5, title: 'Flop', details: ['Reveal 3 community cards']},
-    {num: 6, title: 'Betting Round', details: ['Action starts left of dealer button', 'Use betting actions']},
-    {num: 7, title: 'Turn', details: ['Reveal 4th community card']},
-    {num: 8, title: 'Betting Round', details: ['Repeat betting actions']},
-    {num: 9, title: 'River', details: ['Reveal 5th community card']},
-    {num: 10, title: 'Betting Round', details: ['Final betting phase']},
-    {num: 11, title: 'Showdown', details: ['Compare best 5-card hands', 'Last aggressor shows first']},
+  { num: 1, title: 'Set up', details: ['Move dealer button clockwise', 'Shuffle cards'] },
+  { num: 2, title: 'Blinds', details: ['Dealer button determines positions', 'Big blind = full bet', 'Small blind = half bet'] },
+  { num: 3, title: 'Deal', details: ['Each player gets 2 private cards (one at a time, clockwise)'] },
+  { num: 4, title: 'Pre-Flop', details: ['Action starts left of big blind', 'Call / Raise to stay, Fold to leave'] },
+  { num: 5, title: 'Flop', details: ['Reveal 3 community cards'] },
+  { num: 6, title: 'Betting Round', details: ['Action starts left of dealer button', 'Use betting actions'] },
+  { num: 7, title: 'Turn', details: ['Reveal 4th community card'] },
+  { num: 8, title: 'Betting Round', details: ['Repeat betting actions'] },
+  { num: 9, title: 'River', details: ['Reveal 5th community card'] },
+  { num: 10, title: 'Betting Round', details: ['Final betting phase'] },
+  { num: 11, title: 'Showdown', details: ['Compare best 5-card hands', 'Last aggressor shows first'] },
 ];
 ---
 <section class="mb-12">
-    <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">Stages of Play</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {stages.map(stage => (
-                <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm dark:bg-gray-900 dark:border-gray-800">
-                    <div class="flex gap-3 items-start">
-                        <span class="bg-gray-900 text-white font-medium text-sm rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5 dark:bg-gray-100 dark:text-gray-900">{stage.num}</span>
-                        <div class="flex-1">
-                            <h3 class="text-base font-semibold text-gray-900 mb-1 dark:text-white">{stage.title}</h3>
-                            <ul class="space-y-1 text-sm text-gray-700 dark:text-gray-300">
-                                {stage.details.map(item => (
-                                        <li class="flex gap-2 items-start">
-                                            <Dot class="w-4 h-4 text-gray-400 mt-0.5 dark:text-gray-500"
-                                                 aria-hidden="true"/>
-                                            <span>{item}</span>
-                                        </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-        ))}
-    </div>
+  <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">Stages of Play</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {stages.map(stage => (
+      <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm dark:bg-gray-900 dark:border-gray-800">
+        <div class="flex gap-3 items-start">
+          <span class="bg-gray-900 text-white font-medium text-sm rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5 dark:bg-gray-100 dark:text-gray-900">{stage.num}</span>
+          <div class="flex-1">
+            <h3 class="text-base font-semibold text-gray-900 mb-1 dark:text-white">{stage.title}</h3>
+            <ul class="space-y-1 text-sm text-gray-700 dark:text-gray-300">
+              {stage.details.map(item => (
+                <li class="flex gap-2 items-start">
+                  <Dot class="w-4 h-4 text-gray-400 mt-0.5 dark:text-gray-500" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
 </section>
