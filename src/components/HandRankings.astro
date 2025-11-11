@@ -1,35 +1,36 @@
 ---
 const hands = [
-  { rank: 1, name: 'Royal Flush', description: 'Ten, Jack, Queen, King, Ace of the same suit' },
-  { rank: 2, name: 'Straight Flush', description: 'Five consecutive cards of the same suit' },
-  { rank: 3, name: 'Four of a Kind', description: 'Four cards of identical rank' },
-  { rank: 4, name: 'Full House', description: 'Three of a kind plus a pair' },
-  { rank: 5, name: 'Flush', description: 'Five non-consecutive cards of the same suit' },
-  { rank: 6, name: 'Straight', description: 'Five cards in numerical sequence (mixed suits)' },
-  { rank: 7, name: 'Three of a Kind', description: 'Three cards of identical rank' },
-  { rank: 8, name: 'Two Pair', description: 'Two distinct pairs' },
-  { rank: 9, name: 'One Pair', description: 'Two cards of identical rank' },
-  { rank: 10, name: 'High Card', description: 'No combination; highest card determines strength' },
+    {rank: 1, name: 'Royal Flush', description: 'Ten, Jack, Queen, King, Ace of the same suit'},
+    {rank: 2, name: 'Straight Flush', description: 'Five consecutive cards of the same suit'},
+    {rank: 3, name: 'Four of a Kind', description: 'Four cards of identical rank'},
+    {rank: 4, name: 'Full House', description: 'Three of a kind plus a pair'},
+    {rank: 5, name: 'Flush', description: 'Five non-consecutive cards of the same suit'},
+    {rank: 6, name: 'Straight', description: 'Five cards in numerical sequence (mixed suits)'},
+    {rank: 7, name: 'Three of a Kind', description: 'Three cards of identical rank'},
+    {rank: 8, name: 'Two Pair', description: 'Two distinct pairs'},
+    {rank: 9, name: 'One Pair', description: 'Two cards of identical rank'},
+    {rank: 10, name: 'High Card', description: 'No combination; highest card determines strength'},
 ];
 ---
 
 <section class="mb-12">
-  <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">
-    Hand Rankings <span class="text-sm font-normal text-gray-500 ml-2 dark:text-gray-400">(Strongest → Weakest)</span>
-  </h2>
-  <div class="space-y-3">
-    {hands.map(hand => (
-      <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex items-start gap-4 dark:bg-gray-900 dark:border-gray-800">
-        <div class="flex items-center gap-3 min-w-[70px]">
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">
+        Hand Rankings <span
+            class="text-sm font-normal text-gray-500 ml-2 dark:text-gray-400">(Strongest → Weakest)</span>
+    </h2>
+    <div class="space-y-3">
+        {hands.map(hand => (
+                <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex items-start gap-4 dark:bg-gray-900 dark:border-gray-800">
+                    <div class="flex items-center gap-3 min-w-[70px]">
           <span class="bg-gray-900 text-white font-medium text-sm rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 dark:bg-gray-100 dark:text-gray-900">
             {hand.rank}
           </span>
-        </div>
-        <div class="flex-1">
-          <h3 class="text-base font-semibold text-gray-900 mb-1 dark:text-white">{hand.name}</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-300">{hand.description}</p>
-        </div>
-      </div>
-    ))}
-  </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-semibold text-gray-900 mb-1 dark:text-white">{hand.name}</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">{hand.description}</p>
+                    </div>
+                </div>
+        ))}
+    </div>
 </section>

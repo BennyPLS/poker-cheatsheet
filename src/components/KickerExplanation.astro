@@ -1,108 +1,120 @@
 ---
+import {Dot, Club, Heart, Spade, Diamond} from '@lucide/astro';
 const stages = [
-    { num: 1, title: 'Set up', items: ['Move dealer button clockwise', 'Shuffle cards'] },
-    { num: 2, title: 'Blinds', items: ['Dealer button determines the position: Big ← Small ← Dealer', 'Big blind = full bet', 'Small blind = half-bet'] },
-    { num: 3, title: 'Deal', items: ['Each player gets 2 private cards in clockwise order, one at a time'] },
-    { num: 4, title: 'Pre-flop', items: ['First player is left of big blind (clockwise)', 'Call/Raise to stay, Fold to leave'] },
-    { num: 5, title: 'Flop', items: ['Reveal 3 community cards'] },
-    { num: 6, title: 'Betting Round', items: ['First player left of big blind (clockwise)', 'Use Betting Actions'] },
-    { num: 7, title: 'Turn', items: ['Reveal 4th community card'] },
-    { num: 8, title: 'Betting Round', items: ['First player left of big blind (clockwise)', 'Use Betting Actions'] },
-    { num: 9, title: 'River', items: ['Reveal 5th community card'] },
-    { num: 10, title: 'Betting Round', items: ['First player left of big blind (clockwise)', 'Use Betting Actions'] },
-    { num: 11, title: 'Showdown', items: ['Compare hands', 'Last player to Raise must show first'] },
+    {num: 1, title: 'Set up', items: ['Move dealer button clockwise', 'Shuffle cards']},
+    {
+        num: 2,
+        title: 'Blinds',
+        items: ['Dealer button determines the position: Big ← Small ← Dealer', 'Big blind = full bet', 'Small blind = half-bet']
+    },
+    {num: 3, title: 'Deal', items: ['Each player gets 2 private cards in clockwise order, one at a time']},
+    {
+        num: 4,
+        title: 'Pre-flop',
+        items: ['First player is left of big blind (clockwise)', 'Call/Raise to stay, Fold to leave']
+    },
+    {num: 5, title: 'Flop', items: ['Reveal 3 community cards']},
+    {num: 6, title: 'Betting Round', items: ['First player left of big blind (clockwise)', 'Use Betting Actions']},
+    {num: 7, title: 'Turn', items: ['Reveal 4th community card']},
+    {num: 8, title: 'Betting Round', items: ['First player left of big blind (clockwise)', 'Use Betting Actions']},
+    {num: 9, title: 'River', items: ['Reveal 5th community card']},
+    {num: 10, title: 'Betting Round', items: ['First player left of big blind (clockwise)', 'Use Betting Actions']},
+    {num: 11, title: 'Showdown', items: ['Compare hands', 'Last player to Raise must show first']},
 ];
 ---
 
 <section class="mb-12">
-  <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">
-    What is a Kicker?
-  </h2>
-  
-  <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm dark:bg-gray-900 dark:border-gray-800">
-    <p class="text-base text-gray-700 mb-6 dark:text-gray-300">
-      A <strong>kicker</strong> is a side card used to break ties when two players hold the same primary hand strength.
-    </p>
-    
-    <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 dark:bg-gray-900/60 dark:border-gray-800">
-      <h3 class="text-lg font-semibold text-gray-900 mb-4 dark:text-white">
-        Example
-      </h3>
-      
-      <div class="space-y-4 text-gray-700 dark:text-gray-300">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white rounded border border-gray-200 p-4 dark:bg-gray-900 dark:border-gray-800">
-            <p class="font-medium text-gray-900 mb-2 dark:text-white">Player A</p>
-            <p class="text-lg mb-1">
-              <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">A♠</span>
-              <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold dark:bg-gray-800 dark:text-gray-100">K♦</span>
-            </p>
-            <p class="text-sm text-gray-600 mt-2 dark:text-gray-400">Kicker: <strong>K</strong></p>
-          </div>
-          
-          <div class="bg-white rounded border border-gray-200 p-4 dark:bg-gray-900 dark:border-gray-800">
-            <p class="font-medium text-gray-900 mb-2 dark:text-white">Player B</p>
-            <p class="text-lg mb-1">
-              <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">A♥</span>
-              <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold dark:bg-gray-800 dark:text-gray-100">Q♣</span>
-            </p>
-            <p class="text-sm text-gray-600 mt-2 dark:text-gray-400">Kicker: <strong>Q</strong></p>
-          </div>
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">
+        What is a Kicker?
+    </h2>
+
+    <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm dark:bg-gray-900 dark:border-gray-800">
+        <p class="text-base text-gray-700 mb-6 dark:text-gray-300">
+            A <strong>kicker</strong> is a side card used to break ties when two players hold the same primary hand
+            strength.
+        </p>
+
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 dark:bg-gray-900/60 dark:border-gray-800">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4 dark:text-white">
+                Example
+            </h3>
+
+            <div class="space-y-4 text-gray-700 dark:text-gray-300">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded border border-gray-200 p-4 dark:bg-gray-900 dark:border-gray-800">
+                        <p class="font-medium text-gray-900 mb-2 dark:text-white">Player A</p>
+                        <p class="text-lg mb-1">
+                            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">A♠</span>
+                            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold dark:bg-gray-800 dark:text-gray-100">K♦</span>
+                        </p>
+                        <p class="text-sm text-gray-600 mt-2 dark:text-gray-400">Kicker: <strong>K</strong></p>
+                    </div>
+
+                    <div class="bg-white rounded border border-gray-200 p-4 dark:bg-gray-900 dark:border-gray-800">
+                        <p class="font-medium text-gray-900 mb-2 dark:text-white">Player B</p>
+                        <p class="text-lg mb-1">
+                            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">A♥</span>
+                            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold dark:bg-gray-800 dark:text-gray-100">Q♣</span>
+                        </p>
+                        <p class="text-sm text-gray-600 mt-2 dark:text-gray-400">Kicker: <strong>Q</strong></p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded border border-gray-200 p-4 dark:bg-gray-900 dark:border-gray-800">
+                    <p class="font-medium text-gray-900 mb-2 dark:text-white">Board</p>
+                    <p class="text-lg">
+                        <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">A<Club/></span>
+                        <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">7<Spade/></span>
+                        <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">3<Diamond/></span>
+                        <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">9<Heart/></span>
+                        <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold dark:bg-gray-800 dark:text-gray-100">2<Club/></span>
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 border-l-4 border-gray-300 rounded p-4 dark:bg-gray-900/60 dark:border-gray-700">
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Both players hold a pair of Aces, but the higher side card (kicker) determines the winner.
+                    </p>
+                    <p class="text-base font-semibold text-gray-900 mt-2 dark:text-white">
+                        Result: Player A wins (K > Q).
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded p-3 mt-4 dark:bg-gray-900/60 dark:border-gray-800">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        Note: Kickers may come from any of the five best cards. In pairs and two-pair hands, remaining
+                        cards act as kickers.
+                    </p>
+                </div>
+            </div>
         </div>
-        
-        <div class="bg-white rounded border border-gray-200 p-4 dark:bg-gray-900 dark:border-gray-800">
-          <p class="font-medium text-gray-900 mb-2 dark:text-white">Board</p>
-          <p class="text-lg">
-            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">A♣</span>
-            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">7♠</span>
-            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">3♦</span>
-            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold mr-1 dark:bg-gray-800 dark:text-gray-100">9♥</span>
-            <span class="inline-block bg-gray-100 text-gray-900 px-2 py-1 rounded font-semibold dark:bg-gray-800 dark:text-gray-100">2♣</span>
-          </p>
-        </div>
-        
-        <div class="bg-gray-50 border-l-4 border-gray-300 rounded p-4 dark:bg-gray-900/60 dark:border-gray-700">
-          <p class="text-gray-700 dark:text-gray-300">
-            Both players hold a pair of Aces, but the higher side card (kicker) determines the winner.
-          </p>
-          <p class="text-base font-semibold text-gray-900 mt-2 dark:text-white">
-            Result: Player A wins (K > Q).
-          </p>
-        </div>
-        
-        <div class="bg-gray-50 border border-gray-200 rounded p-3 mt-4 dark:bg-gray-900/60 dark:border-gray-800">
-          <p class="text-sm text-gray-600 dark:text-gray-400">
-            Note: Kickers may come from any of the five best cards. In pairs and two-pair hands, remaining cards act as kickers.
-          </p>
-        </div>
-      </div>
     </div>
-  </div>
 </section>
 <section class="mb-12">
-  <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">
-    Stages of a Round
-  </h2>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    {stages.map(stage => (
-      <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm dark:bg-gray-900 dark:border-gray-800">
-        <div class="flex items-start gap-3">
+    <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-gray-900 tracking-tight dark:text-white">
+        Stages of a Round
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {stages.map(stage => (
+                <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm dark:bg-gray-900 dark:border-gray-800">
+                    <div class="flex items-start gap-3">
           <span class="bg-gray-900 text-white font-medium text-sm rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5 dark:bg-gray-100 dark:text-gray-900">
             {stage.num}
           </span>
-          <div class="flex-1">
-            <h3 class="text-base font-semibold text-gray-900 mb-1 dark:text-white">{stage.title}</h3>
-            <ul class="space-y-1 text-sm text-gray-700 dark:text-gray-300">
-              {stage.items.map(item => (
-                <li class="flex items-start gap-2">
-                  <span class="text-gray-400 mt-1 dark:text-gray-500">•</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    ))}
-  </div>
+                        <div class="flex-1">
+                            <h3 class="text-base font-semibold text-gray-900 mb-1 dark:text-white">{stage.title}</h3>
+                            <ul class="space-y-1 text-sm text-gray-700 dark:text-gray-300">
+                                {stage.items.map(item => (
+                                        <li class="flex items-start gap-2">
+                                            <Dot class="w-4 h-4 text-gray-400 mt-0.5 dark:text-gray-500"
+                                                 aria-hidden="true"/>
+                                            <span>{item}</span>
+                                        </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+        ))}
+    </div>
 </section>
