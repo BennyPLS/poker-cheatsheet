@@ -1,42 +1,12 @@
 ---
 import { Sun, Moon } from '@lucide/astro'
 const links = [
-  {
-    href: '#stages',
-    label: 'Fases',
-    colorClasses:
-      'hover:bg-red-600 hover:text-white focus:ring-red-400 dark:hover:bg-red-500/80',
-  },
-  {
-    href: '#betting',
-    label: 'Apuestas',
-    colorClasses:
-      'hover:bg-blue-600 hover:text-white focus:ring-blue-400 dark:hover:bg-blue-500/80',
-  },
-  {
-    href: '#rankings',
-    label: 'Clasificación',
-    colorClasses:
-      'hover:bg-green-600 hover:text-white focus:ring-green-400 dark:hover:bg-green-500/80',
-  },
-  {
-    href: '#compare',
-    label: 'Comparar',
-    colorClasses:
-      'hover:bg-yellow-500 hover:text-white focus:ring-yellow-400 dark:hover:bg-yellow-500/80',
-  },
-  {
-    href: '#tiebreaks',
-    label: 'Desempates',
-    colorClasses:
-      'hover:bg-gray-900 hover:text-white focus:ring-gray-500 dark:hover:bg-gray-700',
-  },
-  {
-    href: '#kicker',
-    label: 'Kicker',
-    colorClasses:
-      'hover:bg-purple-600 hover:text-white focus:ring-purple-400 dark:hover:bg-purple-500/80',
-  },
+  { href: '#stages', label: 'Fases' },
+  { href: '#betting', label: 'Apuestas' },
+  { href: '#rankings', label: 'Clasificación' },
+  { href: '#compare', label: 'Comparar' },
+  { href: '#tiebreaks', label: 'Desempates' },
+  { href: '#kicker', label: 'Kicker' },
 ]
 ---
 
@@ -50,13 +20,13 @@ const links = [
     >
       <div class="flex items-center justify-between">
         <div
-          class="bg-gradient-to-r from-red-600 via-blue-600 to-green-600 bg-clip-text text-base font-semibold tracking-tight text-transparent sm:text-lg dark:from-red-500 dark:via-blue-500 dark:to-green-500"
+          class="text-base font-semibold tracking-tight text-red-700 sm:text-lg dark:text-red-500"
         >
-          Guía de Póker
+          Guía de <span class="text-green-700 dark:text-green-400">Póker</span>
         </div>
         <button
           id="theme-toggle"
-          class="ml-3 flex items-center justify-center rounded-md border border-gray-300 px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-gray-400 focus:outline-none dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+          class="ml-3 flex items-center justify-center rounded-md border border-gray-300 px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-red-500 focus:outline-none dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 dark:focus:ring-red-400"
           aria-label="Alternar modo oscuro"
           aria-pressed="false"
         >
@@ -71,13 +41,17 @@ const links = [
         </button>
       </div>
       <div class="-mx-1 overflow-x-auto sm:mx-0">
-        <ul class="flex items-center gap-2 whitespace-nowrap px-1 text-sm">
+        <ul class="flex items-center gap-2 px-1 text-sm whitespace-nowrap">
           {
-            links.map((link) => (
+            links.map((link, idx) => (
               <li>
                 <a
                   href={link.href}
-                  class={`inline-block rounded-md px-3 py-2 text-gray-700 transition-colors focus:ring-2 focus:outline-none dark:text-gray-300 ${link.colorClasses}`}
+                  class={`inline-block rounded-md px-3 py-2 text-gray-700 transition-colors focus:ring-2 focus:outline-none dark:text-gray-300 ${
+                    idx % 2 === 0
+                      ? 'hover:bg-red-600 hover:text-white focus:ring-red-500 dark:hover:bg-red-600/80'
+                      : 'hover:bg-green-600 hover:text-white focus:ring-green-500 dark:hover:bg-green-600/80'
+                  }`}
                 >
                   {link.label}
                 </a>
@@ -88,10 +62,7 @@ const links = [
       </div>
     </div>
   </div>
-  <div
-    class="h-1 w-full bg-gradient-to-r from-red-600 via-blue-600 to-green-500 dark:from-red-500 dark:via-blue-500 dark:to-green-500"
-  >
-  </div>
+  <div class="h-1 w-full bg-red-700 dark:bg-red-600"></div>
   <script is:inline>
     ;(function () {
       function updateOffset() {
@@ -99,28 +70,28 @@ const links = [
           const nav = document.getElementById('site-navbar')
           if (!nav) return
           const height = nav.getBoundingClientRect().height
-          // Add a small buffer (8px)
-          document.documentElement.style.setProperty('--anchor-offset-top', `${Math.ceil(height + 8)}px`)
+          document.documentElement.style.setProperty(
+            '--anchor-offset-top',
+            `${Math.ceil(height + 8)}px`,
+          )
         } catch {}
       }
-      // Initial
       updateOffset()
-      // Resize / orientation changes
       window.addEventListener('resize', updateOffset, { passive: true })
-      // Font loading or dynamic changes
       if ('fonts' in document) {
-        // Recalculate when fonts finish loading
         // @ts-ignore
         document.fonts?.addEventListener?.('loadingdone', updateOffset)
       }
-      // Dark mode toggle logic
       try {
         const btn = document.getElementById('theme-toggle')
         const root = document.documentElement
         const updateButton = () => {
           const isDark = root.classList.contains('dark')
           btn?.setAttribute('aria-pressed', String(isDark))
-          btn?.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro')
+          btn?.setAttribute(
+            'aria-label',
+            isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+          )
         }
         updateButton()
         btn?.addEventListener('click', () => {
@@ -128,7 +99,7 @@ const links = [
           root.classList.toggle('dark', willBeDark)
           localStorage.setItem('theme', willBeDark ? 'dark' : 'light')
           updateButton()
-          updateOffset() // height might change slightly due to font rendering differences
+          updateOffset()
         })
         const stored = localStorage.getItem('theme')
         if (!stored) {
