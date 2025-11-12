@@ -4,47 +4,51 @@ import { Club, Heart, Spade, Diamond } from '@lucide/astro'
 
 <section class="mb-12">
   <h2
-    class="mb-6 text-2xl font-semibold tracking-tight text-gray-900 md:text-3xl dark:text-white"
+    class="mb-4 text-xl font-semibold tracking-tight text-gray-900 sm:mb-6 sm:text-2xl dark:text-white"
   >
     ¿Qué es un Kicker?
   </h2>
 
   <div
-    class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+    class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6 dark:border-gray-800 dark:bg-gray-900"
   >
-    <p class="mb-6 text-base text-gray-700 dark:text-gray-300">
+    <p
+      class="mb-4 text-sm text-gray-700 sm:mb-6 sm:text-base dark:text-gray-300"
+    >
       Un <strong>kicker</strong> es una carta secundaria usada para desempatar cuando
       dos jugadores tienen la misma fuerza principal de mano.
     </p>
 
     <div
-      class="rounded-lg border border-gray-200 bg-gray-50 p-5 dark:border-gray-800 dark:bg-gray-900/60"
+      class="rounded-lg border border-gray-200 bg-gray-50 p-4 sm:p-5 dark:border-gray-800 dark:bg-gray-900/60"
     >
-      <h3 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
+      <h3
+        class="mb-3 text-base font-semibold text-gray-900 sm:mb-4 sm:text-lg dark:text-white"
+      >
         Ejemplo
       </h3>
 
       <div class="space-y-4 text-gray-700 dark:text-gray-300">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
           <div
             class="rounded border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
           >
             <p class="mb-2 font-medium text-gray-900 dark:text-white">
               Jugador A
             </p>
-            <p class="mb-1 text-lg">
+            <p class="mb-1 text-base sm:text-lg">
               <span
                 class="mr-1 inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
-                >A
-                <Spade class="inline" /></span
               >
+                A <Spade class="inline h-4 w-4 sm:h-5 sm:w-5" />
+              </span>
               <span
                 class="inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
-                >K
-                <Diamond class="inline" /></span
               >
+                K <Diamond class="inline h-4 w-4 sm:h-5 sm:w-5" />
+              </span>
             </p>
-            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            <p class="mt-2 text-xs text-gray-600 sm:text-sm dark:text-gray-400">
               Kicker: <strong>K</strong>
             </p>
           </div>
@@ -55,19 +59,19 @@ import { Club, Heart, Spade, Diamond } from '@lucide/astro'
             <p class="mb-2 font-medium text-gray-900 dark:text-white">
               Jugador B
             </p>
-            <p class="mb-1 text-lg">
+            <p class="mb-1 text-base sm:text-lg">
               <span
                 class="mr-1 inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
-                >A
-                <Heart class="inline" /></span
               >
+                A <Heart class="inline h-4 w-4 sm:h-5 sm:w-5" />
+              </span>
               <span
                 class="inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
-                >Q
-                <Club class="inline" /></span
               >
+                Q <Club class="inline h-4 w-4 sm:h-5 sm:w-5" />
+              </span>
             </p>
-            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            <p class="mt-2 text-xs text-gray-600 sm:text-sm dark:text-gray-400">
               Kicker: <strong>Q</strong>
             </p>
           </div>
@@ -77,42 +81,39 @@ import { Club, Heart, Spade, Diamond } from '@lucide/astro'
           class="rounded border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
         >
           <p class="mb-2 font-medium text-gray-900 dark:text-white">Mesa</p>
-          <p class="text-lg">
+          <p class="text-base sm:text-lg">
             <span
               class="mr-1 inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
             >
-              A
-              <Club class="inline" />
+              A <Club class="inline h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <span
               class="mr-1 inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
             >
-              7
-              <Spade class="inline" />
+              7 <Spade class="inline h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <span
               class="mr-1 inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
             >
-              3
-              <Diamond class="inline" />
+              3 <Diamond class="inline h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <span
               class="mr-1 inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
-              >9
-              <Heart class="inline" />
+            >
+              9 <Heart class="inline h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <span
               class="inline-block rounded bg-gray-100 px-2 py-1 font-semibold text-gray-900 dark:bg-gray-800 dark:text-gray-100"
-              >2
-              <Club class="inline" />
+            >
+              2 <Club class="inline h-4 w-4 sm:h-5 sm:w-5" />
             </span>
           </p>
         </div>
 
         <div
-          class="rounded border-l-4 border-gray-300 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/60"
+          class="rounded border-l-4 border-gray-300 bg-gray-50 p-3 sm:p-4 dark:border-gray-700 dark:bg-gray-900/60"
         >
-          <p class="text-gray-700 dark:text-gray-300">
+          <p class="text-sm text-gray-700 dark:text-gray-300">
             Ambos jugadores tienen una pareja de ases, pero la carta lateral
             (kicker) más alta determina al ganador.
           </p>
@@ -124,7 +125,7 @@ import { Club, Heart, Spade, Diamond } from '@lucide/astro'
         <div
           class="mt-4 rounded border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-900/60"
         >
-          <p class="text-sm text-gray-600 dark:text-gray-400">
+          <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-400">
             Nota: Los kickers pueden provenir de cualquiera de las cinco mejores
             cartas. En manos de pareja y doble pareja, las cartas restantes
             actúan como kickers.

@@ -42,32 +42,21 @@ const links = [
 
 <nav
   class="sticky top-0 z-40 border-b border-gray-200 bg-white/90 shadow-sm backdrop-blur dark:border-gray-800 dark:bg-gray-900/80"
+  id="site-navbar"
 >
   <div class="mx-auto max-w-7xl px-4">
-    <div class="flex h-14 items-center justify-between">
-      <div
-        class="bg-gradient-to-r from-red-600 via-blue-600 to-green-600 bg-clip-text text-lg font-semibold tracking-tight text-transparent dark:from-red-500 dark:via-blue-500 dark:to-green-500"
-      >
-        Guía de Póker
-      </div>
-      <div class="flex items-center gap-4">
-        <ul class="flex items-center gap-2 text-sm">
-          {
-            links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  class={`inline-block rounded-md px-3 py-2 text-gray-700 transition-colors focus:ring-2 focus:outline-none dark:text-gray-300 ${link.colorClasses}`}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+    <div
+      class="flex flex-col gap-2 py-2 sm:h-14 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex items-center justify-between">
+        <div
+          class="bg-gradient-to-r from-red-600 via-blue-600 to-green-600 bg-clip-text text-base font-semibold tracking-tight text-transparent sm:text-lg dark:from-red-500 dark:via-blue-500 dark:to-green-500"
+        >
+          Guía de Póker
+        </div>
         <button
           id="theme-toggle"
-          class="flex items-center justify-center rounded-md border border-gray-300 px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-gray-400 focus:outline-none dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+          class="ml-3 flex items-center justify-center rounded-md border border-gray-300 px-2.5 py-1.5 text-sm text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-gray-400 focus:outline-none dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
           aria-label="Alternar modo oscuro"
           aria-pressed="false"
         >
@@ -81,6 +70,22 @@ const links = [
           />
         </button>
       </div>
+      <div class="-mx-1 overflow-x-auto sm:mx-0">
+        <ul class="flex items-center gap-2 whitespace-nowrap px-1 text-sm">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class={`inline-block rounded-md px-3 py-2 text-gray-700 transition-colors focus:ring-2 focus:outline-none dark:text-gray-300 ${link.colorClasses}`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </div>
   <div
@@ -89,16 +94,33 @@ const links = [
   </div>
   <script is:inline>
     ;(function () {
+      function updateOffset() {
+        try {
+          const nav = document.getElementById('site-navbar')
+          if (!nav) return
+          const height = nav.getBoundingClientRect().height
+          // Add a small buffer (8px)
+          document.documentElement.style.setProperty('--anchor-offset-top', `${Math.ceil(height + 8)}px`)
+        } catch {}
+      }
+      // Initial
+      updateOffset()
+      // Resize / orientation changes
+      window.addEventListener('resize', updateOffset, { passive: true })
+      // Font loading or dynamic changes
+      if ('fonts' in document) {
+        // Recalculate when fonts finish loading
+        // @ts-ignore
+        document.fonts?.addEventListener?.('loadingdone', updateOffset)
+      }
+      // Dark mode toggle logic
       try {
         const btn = document.getElementById('theme-toggle')
         const root = document.documentElement
         const updateButton = () => {
           const isDark = root.classList.contains('dark')
           btn?.setAttribute('aria-pressed', String(isDark))
-          btn?.setAttribute(
-            'aria-label',
-            isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
-          )
+          btn?.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro')
         }
         updateButton()
         btn?.addEventListener('click', () => {
@@ -106,6 +128,7 @@ const links = [
           root.classList.toggle('dark', willBeDark)
           localStorage.setItem('theme', willBeDark ? 'dark' : 'light')
           updateButton()
+          updateOffset() // height might change slightly due to font rendering differences
         })
         const stored = localStorage.getItem('theme')
         if (!stored) {
@@ -113,6 +136,7 @@ const links = [
           mq.addEventListener?.('change', (e) => {
             root.classList.toggle('dark', e.matches)
             updateButton()
+            updateOffset()
           })
         }
       } catch {}
