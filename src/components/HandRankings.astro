@@ -1,34 +1,129 @@
 ---
-const hands = [
+import PokerCard, { type Card } from './PokerCard.astro'
+import { ChevronRight } from '@lucide/astro'
+
+type Hand = { rank: number; name: string; description: string; example: Card[] }
+
+const hands: Hand[] = [
   {
     rank: 1,
     name: 'Escalera Real',
     description: 'Diez, Jota, Reina, Rey y As del mismo palo',
+    example: [
+      { rank: '10', suit: 'spade' },
+      { rank: 'J', suit: 'spade' },
+      { rank: 'Q', suit: 'spade' },
+      { rank: 'K', suit: 'spade' },
+      { rank: 'A', suit: 'spade' },
+    ],
   },
   {
     rank: 2,
     name: 'Escalera de Color',
     description: 'Cinco cartas consecutivas del mismo palo',
+    example: [
+      { rank: '5', suit: 'heart' },
+      { rank: '6', suit: 'heart' },
+      { rank: '7', suit: 'heart' },
+      { rank: '8', suit: 'heart' },
+      { rank: '9', suit: 'heart' },
+    ],
   },
-  { rank: 3, name: 'Póker', description: 'Cuatro cartas del mismo valor' },
-  { rank: 4, name: 'Full House', description: 'Trío más una pareja' },
+  {
+    rank: 3,
+    name: 'Póker',
+    description: 'Cuatro cartas del mismo valor',
+    example: [
+      { rank: '9', suit: 'spade' },
+      { rank: '9', suit: 'heart' },
+      { rank: '9', suit: 'diamond' },
+      { rank: '9', suit: 'club' },
+      { rank: 'K', suit: 'club' },
+    ],
+  },
+  {
+    rank: 4,
+    name: 'Full House',
+    description: 'Trío más una pareja',
+    example: [
+      { rank: 'Q', suit: 'spade' },
+      { rank: 'Q', suit: 'heart' },
+      { rank: 'Q', suit: 'diamond' },
+      { rank: '8', suit: 'club' },
+      { rank: '8', suit: 'diamond' },
+    ],
+  },
   {
     rank: 5,
     name: 'Color',
     description: 'Cinco cartas del mismo palo no consecutivas',
+    example: [
+      { rank: '2', suit: 'diamond' },
+      { rank: '5', suit: 'diamond' },
+      { rank: '9', suit: 'diamond' },
+      { rank: 'J', suit: 'diamond' },
+      { rank: 'K', suit: 'diamond' },
+    ],
   },
   {
     rank: 6,
     name: 'Escalera',
     description: 'Cinco cartas en secuencia numérica (palos mixtos)',
+    example: [
+      { rank: '4', suit: 'club' },
+      { rank: '5', suit: 'diamond' },
+      { rank: '6', suit: 'spade' },
+      { rank: '7', suit: 'heart' },
+      { rank: '8', suit: 'club' },
+    ],
   },
-  { rank: 7, name: 'Trío', description: 'Tres cartas del mismo valor' },
-  { rank: 8, name: 'Doble Pareja', description: 'Dos parejas distintas' },
-  { rank: 9, name: 'Pareja', description: 'Dos cartas del mismo valor' },
+  {
+    rank: 7,
+    name: 'Trío',
+    description: 'Tres cartas del mismo valor',
+    example: [
+      { rank: '7', suit: 'club' },
+      { rank: '7', suit: 'heart' },
+      { rank: '7', suit: 'diamond' },
+      { rank: 'A', suit: 'spade' },
+      { rank: '4', suit: 'club' },
+    ],
+  },
+  {
+    rank: 8,
+    name: 'Doble Pareja',
+    description: 'Dos parejas distintas',
+    example: [
+      { rank: 'K', suit: 'spade' },
+      { rank: 'K', suit: 'diamond' },
+      { rank: '3', suit: 'heart' },
+      { rank: '3', suit: 'club' },
+      { rank: '9', suit: 'diamond' },
+    ],
+  },
+  {
+    rank: 9,
+    name: 'Pareja',
+    description: 'Dos cartas del mismo valor',
+    example: [
+      { rank: 'J', suit: 'spade' },
+      { rank: 'J', suit: 'heart' },
+      { rank: '5', suit: 'diamond' },
+      { rank: '8', suit: 'club' },
+      { rank: 'A', suit: 'diamond' },
+    ],
+  },
   {
     rank: 10,
     name: 'Carta Alta',
     description: 'Sin combinación; la carta más alta determina la fuerza',
+    example: [
+      { rank: 'A', suit: 'spade' },
+      { rank: '10', suit: 'diamond' },
+      { rank: '7', suit: 'club' },
+      { rank: '5', suit: 'heart' },
+      { rank: '2', suit: 'spade' },
+    ],
   },
 ]
 
@@ -36,22 +131,49 @@ const hands = [
 const badgeColors = [
   'bg-red-700 text-white',
   'bg-green-700 text-white',
-  'bg-red-600 text-white',
-  'bg-green-600 text-white',
-  'bg-red-500 text-white',
-  'bg-green-500 text-white',
+  'bg-red-700 text-white',
+  'bg-green-700 text-white',
+  'bg-red-700 text-white',
+  'bg-green-700 text-white',
 ]
 ---
 
 <section class="mb-12" id="rankings">
-  <h2
-    class="mb-4 text-xl font-semibold tracking-tight text-green-700 sm:mb-6 sm:text-2xl dark:text-green-400"
-  >
-    Clasificación de Manos <span
-      class="ml-2 hidden text-sm font-normal text-gray-500 sm:inline dark:text-gray-400"
+  <h2 class="mb-4 text-xl font-semibold tracking-tight text-green-700 sm:mb-6 sm:text-2xl dark:text-green-400">
+    Clasificación de Manos <span class="ml-2 hidden text-sm font-normal text-gray-500 sm:inline dark:text-gray-400"
       >(Más fuerte → Más débil)</span
     >
   </h2>
+  <div
+    class="mb-6 flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+  >
+    <PokerCard rank="A" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="K" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="Q" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="J" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="10" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="9" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="8" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="7" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="6" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="5" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="4" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="3" suit="diamond" />
+    <ChevronRight />
+    <PokerCard rank="2" suit="diamond" />
+  </div>
+
   <div class="space-y-2 sm:space-y-3">
     {
       hands.map((hand, idx) => (
@@ -64,12 +186,15 @@ const badgeColors = [
             </span>
           </div>
           <div class="flex-1">
-            <h3 class="mb-1 text-sm font-semibold text-gray-900 sm:text-base dark:text-white">
-              {hand.name}
-            </h3>
-            <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-300">
-              {hand.description}
-            </p>
+            <h3 class="mb-1 text-sm font-semibold text-gray-900 sm:text-base dark:text-white">{hand.name}</h3>
+            <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-300">{hand.description}</p>
+            {hand.example && (
+              <div class="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                {hand.example.map((card) => {
+                  return <PokerCard rank={card.rank} suit={card.suit} />
+                })}
+              </div>
+            )}
           </div>
         </div>
       ))

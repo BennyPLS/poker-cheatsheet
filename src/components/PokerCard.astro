@@ -1,0 +1,36 @@
+---
+import { Club, Diamond, Heart, Spade } from '@lucide/astro'
+export type Suit = 'spade' | 'heart' | 'diamond' | 'club'
+export type Rank = 'A' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'J' | 'Q' | 'K'
+export type Card = {
+  suit: Suit
+  rank: Rank
+}
+interface Props extends Card {}
+
+const { suit, rank } = Astro.props
+
+const Icon = suit === 'club' ? Club : suit === 'heart' ? Heart : suit === 'diamond' ? Diamond : Spade
+
+const color =
+  suit === 'heart' || suit === 'diamond' ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-gray-100'
+---
+
+<div
+  class={`relative inline-flex h-10 w-7 items-center justify-center rounded-md border border-gray-200 bg-white shadow-sm sm:h-12 sm:w-8 dark:border-gray-700 dark:bg-gray-800 ${color}`}
+>
+  {/* top-left corner suit */}
+  <span class="absolute top-0.5 left-0.5">
+    <Icon class="size-2" />
+  </span>
+
+  {/* center big rank */}
+  <span class="text-xs font-semibold">
+    {rank}
+  </span>
+
+  {/* bottom-right suit */}
+  <span class="absolute right-0.5 bottom-0.5">
+    <Icon class="size-2" />
+  </span>
+</div>
