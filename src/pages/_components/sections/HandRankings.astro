@@ -1,8 +1,8 @@
 ---
-import { ChevronRight } from '@lucide/astro'
+import { ChevronRight, Dot } from '@lucide/astro'
 import PokerCard, { type Card } from '@components/PokerCard.astro'
 
-type Hand = { rank: number; name: string; description: string; example: Card[] }
+type Hand = { rank: number; name: string; description: string; tiebreak?: string; example: Card[] }
 
 const hands: Hand[] = [
   {
@@ -21,6 +21,7 @@ const hands: Hand[] = [
     rank: 2,
     name: 'Escalera de Color',
     description: 'Cinco cartas consecutivas del mismo palo',
+    tiebreak: 'Gana la carta superior más alta',
     example: [
       { rank: '5', suit: 'heart' },
       { rank: '6', suit: 'heart' },
@@ -33,18 +34,20 @@ const hands: Hand[] = [
     rank: 3,
     name: 'Póker',
     description: 'Cuatro cartas del mismo valor',
+    tiebreak: 'Comparar las cuatro cartas iguales, luego la carta restante (kicker)',
     example: [
       { rank: '9', suit: 'spade' },
       { rank: '9', suit: 'heart' },
       { rank: '9', suit: 'diamond' },
       { rank: '9', suit: 'club' },
-      { rank: 'K', suit: 'club' },
+      { rank: 'K', suit: 'club', muted: true },
     ],
   },
   {
     rank: 4,
     name: 'Full House',
     description: 'Trío más una pareja',
+    tiebreak: 'Comparar primero el trío. Si empatan, comparar la pareja',
     example: [
       { rank: 'Q', suit: 'spade' },
       { rank: 'Q', suit: 'heart' },
@@ -57,6 +60,7 @@ const hands: Hand[] = [
     rank: 5,
     name: 'Color',
     description: 'Cinco cartas del mismo palo no consecutivas',
+    tiebreak: 'Comparar las cinco cartas de mayor a menor',
     example: [
       { rank: '2', suit: 'diamond' },
       { rank: '5', suit: 'diamond' },
@@ -69,6 +73,7 @@ const hands: Hand[] = [
     rank: 6,
     name: 'Escalera',
     description: 'Cinco cartas en secuencia numérica (palos mixtos)',
+    tiebreak: 'La escalera con la carta superior más alta gana',
     example: [
       { rank: '4', suit: 'club' },
       { rank: '5', suit: 'diamond' },
@@ -81,71 +86,68 @@ const hands: Hand[] = [
     rank: 7,
     name: 'Trío',
     description: 'Tres cartas del mismo valor',
+    tiebreak: 'Comparar las tres cartas iguales. Si empatan, comparar las restantes (kickers)',
     example: [
       { rank: '7', suit: 'club' },
       { rank: '7', suit: 'heart' },
       { rank: '7', suit: 'diamond' },
-      { rank: 'A', suit: 'spade' },
-      { rank: '4', suit: 'club' },
+      { rank: 'A', suit: 'spade', muted: true },
+      { rank: '4', suit: 'club', muted: true },
     ],
   },
   {
     rank: 8,
     name: 'Doble Pareja',
     description: 'Dos parejas distintas',
+    tiebreak: 'Comparar la pareja más alta, luego la segunda, luego la carta final (kicker)',
     example: [
       { rank: 'K', suit: 'spade' },
       { rank: 'K', suit: 'diamond' },
       { rank: '3', suit: 'heart' },
       { rank: '3', suit: 'club' },
-      { rank: '9', suit: 'diamond' },
+      { rank: '9', suit: 'diamond', muted: true },
     ],
   },
   {
     rank: 9,
     name: 'Pareja',
     description: 'Dos cartas del mismo valor',
+    tiebreak: 'Comparar el valor de la pareja. Si es igual, comparar las cartas restantes (kickers)',
     example: [
       { rank: 'J', suit: 'spade' },
       { rank: 'J', suit: 'heart' },
-      { rank: '5', suit: 'diamond' },
-      { rank: '8', suit: 'club' },
-      { rank: 'A', suit: 'diamond' },
+      { rank: '5', suit: 'diamond', muted: true },
+      { rank: '8', suit: 'club', muted: true },
+      { rank: 'A', suit: 'diamond', muted: true },
     ],
   },
   {
     rank: 10,
     name: 'Carta Alta',
     description: 'Sin combinación; la carta más alta determina la fuerza',
+    tiebreak: 'Comparar la carta más alta, luego las restantes en orden (kickers)',
     example: [
       { rank: 'A', suit: 'spade' },
-      { rank: '10', suit: 'diamond' },
-      { rank: '7', suit: 'club' },
-      { rank: '5', suit: 'heart' },
-      { rank: '2', suit: 'spade' },
+      { rank: '10', suit: 'diamond', muted: true },
+      { rank: '7', suit: 'club', muted: true },
+      { rank: '5', suit: 'heart', muted: true },
+      { rank: '2', suit: 'spade', muted: true },
     ],
   },
 ]
-
-// Solid red/green palette with subtle alternation
-const badgeColors = [
-  'bg-red-700 text-white',
-  'bg-green-700 text-white',
-  'bg-red-700 text-white',
-  'bg-green-700 text-white',
-  'bg-red-700 text-white',
-  'bg-green-700 text-white',
-]
 ---
 
-<section class="mb-12" id="rankings">
-  <h2 class="mb-4 text-xl font-semibold tracking-tight text-green-700 sm:mb-6 sm:text-2xl dark:text-green-400">
-    Clasificación de Manos <span class="ml-2 hidden text-sm font-normal text-gray-500 sm:inline dark:text-gray-400"
+<section class="flex flex-col gap-6" id="rankings">
+  <h2 class="text-xl font-semibold tracking-tight text-green-700 sm:text-2xl dark:text-green-400">
+    Clasificación <span class="ml-2 hidden text-sm font-normal text-gray-500 sm:inline dark:text-gray-400"
       >(Más fuerte → Más débil)</span
     >
   </h2>
+
+  <h3 class="-6 text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">Rangos</h3>
+
   <div
-    class="mb-6 flex flex-wrap items-center justify-between gap-y-2 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+    class="flex flex-wrap items-center justify-between gap-y-2 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
   >
     <PokerCard rank="A" suit="diamond" />
     <ChevronRight />
@@ -160,30 +162,111 @@ const badgeColors = [
     <PokerCard rank="2" suit="diamond" />
   </div>
 
-  <div class="space-y-2 sm:space-y-3">
+  <h3 class="-6 text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">Reglas de Desempate</h3>
+
+  <ul
+    class="space-y-2 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700 sm:p-5 dark:border-gray-800 dark:bg-gray-900/60 dark:text-gray-300"
+  >
+    <li class="flex items-start gap-2">
+      <Dot class="mt-0.5 h-3 w-3 text-gray-400 sm:h-4 sm:w-4 dark:text-gray-500" aria-hidden="true" />
+      <span>Solo se consideran las mejores <strong>cinco cartas</strong></span>
+    </li>
+    <li class="flex items-start gap-2">
+      <Dot class="mt-0.5 h-3 w-3 text-gray-400 sm:h-4 sm:w-4 dark:text-gray-500" aria-hidden="true" />
+      <span>Los palos <strong>no</strong> desempatan</span>
+    </li>
+    <li class="flex items-start gap-2">
+      <Dot class="mt-0.5 h-3 w-3 text-gray-400 sm:h-4 sm:w-4 dark:text-gray-500" aria-hidden="true" />
+      <span>Si las mejores cinco cartas de ambos jugadores son idénticas, el bote se divide</span>
+    </li>
+  </ul>
+
+  <h3 class="text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">Manos</h3>
+
+  <div class="space-y-2">
     {
       hands.map((hand, idx) => (
-        <div class="flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4 dark:border-gray-800 dark:bg-gray-900">
-          <div class="flex min-w-[60px] items-center gap-3 sm:min-w-[70px]">
-            <span
-              class={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium sm:h-8 sm:w-8 sm:text-sm ${badgeColors[idx % badgeColors.length]}`}
-            >
-              {hand.rank}
-            </span>
-          </div>
+        <div class="group flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4 dark:border-gray-800 dark:bg-gray-900">
+          <span class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium text-white group-odd:bg-green-700 group-even:bg-red-700 sm:h-8 sm:w-8 sm:text-sm">
+            {hand.rank}
+          </span>
           <div class="flex-1">
             <h3 class="mb-1 text-sm font-semibold text-gray-900 sm:text-base dark:text-white">{hand.name}</h3>
             <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-300">{hand.description}</p>
-            {hand.example && (
-              <div class="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
-                {hand.example.map((card) => {
-                  return <PokerCard rank={card.rank} suit={card.suit} />
-                })}
-              </div>
+            {hand.tiebreak && (
+              <p class="mt-1 text-xs text-gray-600 sm:text-sm dark:text-gray-300">
+                <span class="font-medium text-gray-800 dark:text-gray-100">Desempate:</span> {hand.tiebreak}
+              </p>
             )}
+            <div class="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {hand.example.map((card) => (
+                <PokerCard rank={card.rank} suit={card.suit} muted={card.muted} />
+              ))}
+            </div>
           </div>
         </div>
       ))
     }
+  </div>
+
+  <h3 class="text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">¿Qué es un Kicker?</h3>
+
+  <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <p class="mb-4 text-sm text-gray-700 sm:mb-6 sm:text-base dark:text-gray-300">
+      Un <strong>kicker</strong> es una carta secundaria que se usa para desempatar cuando dos jugadores tienen la misma
+      mano principal
+    </p>
+
+    <h3 class="mb-3 text-base font-semibold text-gray-900 sm:mb-4 sm:text-lg dark:text-white">Ejemplo</h3>
+
+    <div class="space-y-4 text-gray-700 dark:text-gray-300">
+      <div class="grid grid-cols-2 gap-4 xl:grid-cols-3">
+        <div
+          class="col-span-full flex flex-col items-center gap-2 rounded border border-gray-200 bg-white p-2 xl:col-auto dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="font-medium text-gray-900 dark:text-white">Mesa</p>
+          <div class="flex items-center justify-center gap-1">
+            <PokerCard suit="club" rank="A" />
+            <PokerCard suit="spade" rank="7" muted />
+            <PokerCard suit="diamond" rank="3" muted />
+            <PokerCard suit="heart" rank="9" muted />
+            <PokerCard suit="club" rank="2" muted />
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col items-center gap-2 rounded border border-gray-200 bg-white p-2 dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="font-medium text-gray-900 dark:text-white">Jugador A</p>
+          <div class="flex items-center justify-center gap-1.5 text-base sm:text-lg">
+            <PokerCard suit="spade" rank="A" />
+            <PokerCard suit="diamond" rank="K" />
+          </div>
+          <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-400">
+            Kicker: <strong>K</strong>
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col items-center gap-2 rounded border border-gray-200 bg-white p-2 dark:border-gray-800 dark:bg-gray-900"
+        >
+          <p class="font-medium text-gray-900 dark:text-white">Jugador B</p>
+          <div class="flex items-center justify-center gap-1.5 text-base sm:text-lg">
+            <PokerCard suit="heart" rank="A" />
+            <PokerCard suit="club" rank="Q" />
+          </div>
+          <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-400">
+            Kicker: <strong>Q</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded border-l-4 border-green-500 bg-gray-50 p-3 sm:p-4 dark:border-green-600 dark:bg-gray-900/60">
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          Ambos jugadores tienen una pareja de ases, pero la carta lateral (kicker) más alta determina al ganador
+        </p>
+        <p class="mt-2 text-base font-semibold text-gray-900 dark:text-white">Resultado: Gana el Jugador A (K > Q)</p>
+      </div>
+    </div>
   </div>
 </section>

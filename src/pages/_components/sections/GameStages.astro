@@ -4,26 +4,17 @@ const stages = [
   {
     num: 1,
     title: 'Preparación',
-    details: [
-      'Mover el botón del repartidor en sentido horario',
-      'Barajar las cartas',
-    ],
+    details: ['Mover el botón del repartidor en sentido horario', 'Barajar las cartas'],
   },
   {
     num: 2,
     title: 'Ciegas',
-    details: [
-      'El botón determina las posiciones',
-      'Ciega grande = apuesta completa',
-      'Ciega pequeña = media apuesta',
-    ],
+    details: ['El botón determina las posiciones', 'Ciega grande = apuesta completa', 'Ciega pequeña = media apuesta'],
   },
   {
     num: 3,
     title: 'Reparto',
-    details: [
-      'Cada jugador recibe 2 cartas privadas (una por vez, en sentido horario)',
-    ],
+    details: ['Cada jugador recibe 2 cartas privadas (una por vez, en sentido horario)'],
   },
   {
     num: 4,
@@ -33,75 +24,37 @@ const stages = [
       'Igualar / Subir para seguir, Retirarse para salir',
     ],
   },
-  { num: 5, title: 'Flop', details: ['Revelar 3 cartas comunitarias'] },
-  {
-    num: 6,
-    title: 'Ronda de Apuestas',
-    details: [
-      'La acción empieza a la izquierda del botón',
-      'Usar acciones de apuesta',
-    ],
-  },
-  { num: 7, title: 'Turn', details: ['Revelar la 4.ª carta comunitaria'] },
+  { num: 5, title: 'Flop', details: ['Revelar 3 cartas comunitarias', 'Ronda de Apuestas'] },
+  { num: 6, title: 'Turn', details: ['Revelar la 4.ª carta comunitaria', 'Ronda de Apuestas'] },
+  { num: 7, title: 'River', details: ['Revelar la 5.ª carta comunitaria', 'Ronda de Apuestas'] },
   {
     num: 8,
-    title: 'Ronda de Apuestas',
-    details: ['Repetir acciones de apuesta'],
-  },
-  { num: 9, title: 'River', details: ['Revelar la 5.ª carta comunitaria'] },
-  { num: 10, title: 'Ronda de Apuestas', details: ['Fase final de apuestas'] },
-  {
-    num: 11,
     title: 'Showdown',
-    details: [
-      'Comparar las mejores manos de 5 cartas',
-      'El último agresor muestra primero',
-    ],
+    details: ['Comparar las mejores manos de 5 cartas', 'El último agresor muestra primero'],
   },
-]
-const badgeColors = [
-  'bg-red-700 text-white',
-  'bg-green-700 text-white',
-  'bg-red-700 text-white',
-  'bg-green-700 text-white',
-  'bg-red-700 text-white',
-  'bg-green-700 text-white',
 ]
 ---
 
-<section class="mt-8 mb-12">
-  <h2
-    class="mb-4 text-xl font-semibold tracking-tight text-green-700 sm:mb-6 sm:text-2xl dark:text-green-400"
-  >
-    Fases del Juego
-  </h2>
+<section class="flex flex-col gap-4" id="stages">
+  <h2 class="text-xl font-semibold tracking-tight text-green-700 dark:text-green-400">Fases del Juego</h2>
   <div class="overflow-x-hidden">
-    <div class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {
         stages.map((stage, idx) => (
-          <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-colors dark:border-gray-800 dark:bg-gray-900">
-            <div class="flex items-start gap-3">
-              <span
-                class={`mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium sm:text-sm ${badgeColors[idx % badgeColors.length]}`}
-              >
-                {stage.num}
-              </span>
-              <div class="flex-1">
-                <h3 class="mb-1 text-sm font-semibold text-gray-900 sm:text-base dark:text-white">
-                  {stage.title}
-                </h3>
-                <ul class="space-y-1 text-xs text-gray-700 sm:text-sm dark:text-gray-300">
-                  {stage.details.map((item) => (
-                    <li class="flex items-start gap-2">
-                      <Dot
-                        class="mt-0.5 h-3 w-3 text-gray-400 sm:h-4 sm:w-4 dark:text-gray-500"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <div class="group flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-colors dark:border-gray-800 dark:bg-gray-900">
+            <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium group-odd:bg-green-700 group-even:bg-red-700 sm:text-sm">
+              {stage.num}
+            </span>
+            <div class="flex-1">
+              <h3 class="mb-1 text-sm font-semibold text-gray-900 dark:text-white">{stage.title}</h3>
+              <ul class="space-y-1 text-xs text-gray-700 dark:text-gray-300">
+                {stage.details.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <Dot class="mt-0.5 size-4 text-gray-400 dark:text-gray-500" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         ))
