@@ -20,38 +20,22 @@ const { title = 'Guía de Póker' } = Astro.props
       content="Una guía de póker que cubre fases del juego, acciones de apuestas, clasificación de manos y reglas de desempate."
     />
     <meta name="color-scheme" content="light dark" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#f9fafb"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#0a0a0a"
-    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
     <title>{title}</title>
-    <script is:inline>
-      // Initialize theme before paint to avoid FOUC
-      ;(function () {
-        try {
-          const root = document.documentElement
-          const stored = localStorage.getItem('theme')
-          const systemPrefersDark = window.matchMedia(
-            '(prefers-color-scheme: dark)',
-          ).matches
-          if (stored === 'dark' || (!stored && systemPrefersDark)) {
-            root.classList.add('dark')
-          } else {
-            root.classList.remove('dark')
-          }
-        } catch {}
-      })()
+    <script>
+      const root = document.documentElement
+      const stored = localStorage.getItem('theme')
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+
+      if (stored === 'dark' || (!stored && systemPrefersDark)) {
+        root.classList.add('dark')
+      } else {
+        root.classList.remove('dark')
+      }
     </script>
   </head>
-  <body
-    class="min-h-screen bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100"
-  >
+  <body class="min-h-screen bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100">
     <slot />
   </body>
 </html>

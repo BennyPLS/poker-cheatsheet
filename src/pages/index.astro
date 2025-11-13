@@ -1,12 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import Navigation from '../components/Navigation.astro'
-import GameStages from '../components/GameStages.astro'
-import BettingActions from '../components/BettingActions.astro'
-import HandRankings from '../components/HandRankings.astro'
-import TieBreakRules from '../components/TieBreakRules.astro'
-import KickerExplanation from '../components/KickerExplanation.astro'
-import HandCompare from '../components/HandCompare.astro'
+import Layout from '@layouts/Layout.astro'
+import Navigation from './_components/Navigation.astro'
+import GameStages from './_components/sections/GameStages.astro'
+import BettingActions from './_components/sections/BettingActions.astro'
+import HandRankings from './_components/sections/HandRankings.astro'
+import TieBreakRules from './_components/sections/TieBreakRules.astro'
+import KickerExplanation from './_components/sections/KickerExplanation.astro'
 ---
 
 <Layout title="Guía de Póker | Referencia Rápida">
@@ -15,14 +14,10 @@ import HandCompare from '../components/HandCompare.astro'
     <header
       class="border-b border-gray-200 bg-white px-4 py-8 text-center sm:py-12 dark:border-gray-800 dark:bg-gray-950"
     >
-      <h1
-        class="mb-2 text-3xl font-semibold tracking-tight text-gray-900 sm:mb-3 sm:text-5xl dark:text-white"
-      >
+      <h1 class="mb-2 text-3xl font-semibold tracking-tight text-gray-900 sm:mb-3 sm:text-5xl dark:text-white">
         Guía de Póker
       </h1>
-      <p class="text-sm text-gray-600 sm:text-lg dark:text-gray-300">
-        Referencia concisa para Texas Hold'em
-      </p>
+      <p class="text-sm text-gray-600 sm:text-lg dark:text-gray-300">Referencia concisa para Texas Hold'em</p>
     </header>
 
     <!-- Navigation -->

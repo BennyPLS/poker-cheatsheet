@@ -1,6 +1,6 @@
 ---
-import PokerCard, { type Card } from './PokerCard.astro'
 import { ChevronRight } from '@lucide/astro'
+import PokerCard, { type Card } from '@components/PokerCard.astro'
 
 type Hand = { rank: number; name: string; description: string; example: Card[] }
 
@@ -145,7 +145,7 @@ const badgeColors = [
     >
   </h2>
   <div
-    class="mb-6 flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
+    class="mb-6 flex flex-wrap items-center justify-between gap-y-2 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
   >
     <PokerCard rank="A" suit="diamond" />
     <ChevronRight />
@@ -156,20 +156,6 @@ const badgeColors = [
     <PokerCard rank="J" suit="diamond" />
     <ChevronRight />
     <PokerCard rank="10" suit="diamond" />
-    <ChevronRight />
-    <PokerCard rank="9" suit="diamond" />
-    <ChevronRight />
-    <PokerCard rank="8" suit="diamond" />
-    <ChevronRight />
-    <PokerCard rank="7" suit="diamond" />
-    <ChevronRight />
-    <PokerCard rank="6" suit="diamond" />
-    <ChevronRight />
-    <PokerCard rank="5" suit="diamond" />
-    <ChevronRight />
-    <PokerCard rank="4" suit="diamond" />
-    <ChevronRight />
-    <PokerCard rank="3" suit="diamond" />
     <ChevronRight />
     <PokerCard rank="2" suit="diamond" />
   </div>
