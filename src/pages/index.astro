@@ -9,13 +9,9 @@ import HandRankings from './_components/sections/HandRankings.astro'
 <Layout title="Guía de Póker | Referencia Rápida">
   <div class="min-h-screen">
     <!-- Header -->
-    <header
-      class="border-b border-gray-200 bg-white px-4 py-8 text-center sm:py-12 dark:border-gray-800 dark:bg-gray-950"
-    >
-      <h1 class="mb-2 text-3xl font-semibold tracking-tight text-gray-900 sm:mb-3 sm:text-5xl dark:text-white">
-        Guía de Póker
-      </h1>
-      <p class="text-sm text-gray-600 sm:text-lg dark:text-gray-300">Referencia concisa para Texas Hold'em</p>
+    <header class="bg-background border-b px-4 py-8 text-center sm:py-12">
+      <h1 class="text-foreground mb-2 text-3xl font-semibold tracking-tight sm:mb-3 sm:text-5xl">Guía de Póker</h1>
+      <p class="text-muted-foreground text-sm sm:text-lg">Referencia concisa para Texas Hold'em</p>
     </header>
 
     <!-- Navigation -->
@@ -23,7 +19,7 @@ import HandRankings from './_components/sections/HandRankings.astro'
 
     <!-- Main Content -->
     <main class="p-4">
-      <div class="mx-auto flex max-w-7xl flex-col gap-12">
+      <div class="container mx-auto flex flex-col gap-12 px-8">
         <GameStages />
 
         <BettingActions />
@@ -33,9 +29,15 @@ import HandRankings from './_components/sections/HandRankings.astro'
     </main>
 
     <!-- Footer -->
-    <footer
-      class="mt-8 border-t border-gray-200 px-4 py-8 text-center text-xs text-gray-500 sm:text-sm dark:border-gray-800 dark:text-gray-400"
-    >
+    <footer class="text-muted-foreground mt-8 border-t px-4 py-8 text-center text-xs sm:text-sm">
+      <a
+        href="https://github.com/BennyPLS/poker-cheatsheet"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted-foreground"
+      >
+        Ver en GitHub
+      </a>
       <p>Copyright © {new Date().getFullYear()} BennyPLS</p>
     </footer>
   </div>

@@ -138,17 +138,15 @@ const hands: Hand[] = [
 ---
 
 <section class="flex flex-col gap-6" id="rankings">
-  <h2 class="text-xl font-semibold tracking-tight text-green-700 sm:text-2xl dark:text-green-400">
+  <h2 class="text-primary text-xl font-semibold tracking-tight sm:text-2xl">
     Clasificación <span class="ml-2 hidden text-sm font-normal text-gray-500 sm:inline dark:text-gray-400"
       >(Más fuerte → Más débil)</span
     >
   </h2>
 
-  <h3 class="-6 text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">Rangos</h3>
+  <h3 class="text-secondary text-lg font-semibold tracking-tight">Rangos</h3>
 
-  <div
-    class="flex flex-wrap items-center justify-between gap-y-2 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
-  >
+  <div class="bg-card text-card-foreground flex flex-wrap items-center justify-between gap-y-2 rounded-lg border p-4">
     <PokerCard rank="A" suit="diamond" />
     <ChevronRight />
     <PokerCard rank="K" suit="diamond" />
@@ -162,43 +160,41 @@ const hands: Hand[] = [
     <PokerCard rank="2" suit="diamond" />
   </div>
 
-  <h3 class="-6 text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">Reglas de Desempate</h3>
+  <h3 class="text-secondary text-lg font-semibold tracking-tight">Reglas de Desempate</h3>
 
-  <ul
-    class="space-y-2 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700 sm:p-5 dark:border-gray-800 dark:bg-gray-900/60 dark:text-gray-300"
-  >
+  <ul class="bg-card text-card-foreground space-y-2 rounded-lg border p-4 text-sm sm:p-5">
     <li class="flex items-start gap-2">
-      <Dot class="mt-0.5 h-3 w-3 text-gray-400 sm:h-4 sm:w-4 dark:text-gray-500" aria-hidden="true" />
+      <Dot class="mt-0.5 size-4" aria-hidden="true" />
       <span>Solo se consideran las mejores <strong>cinco cartas</strong></span>
     </li>
     <li class="flex items-start gap-2">
-      <Dot class="mt-0.5 h-3 w-3 text-gray-400 sm:h-4 sm:w-4 dark:text-gray-500" aria-hidden="true" />
+      <Dot class="mt-0.5 size-4" aria-hidden="true" />
       <span>Los palos <strong>no</strong> desempatan</span>
     </li>
     <li class="flex items-start gap-2">
-      <Dot class="mt-0.5 h-3 w-3 text-gray-400 sm:h-4 sm:w-4 dark:text-gray-500" aria-hidden="true" />
+      <Dot class="mt-0.5 size-4" aria-hidden="true" />
       <span>Si las mejores cinco cartas de ambos jugadores son idénticas, el bote se divide</span>
     </li>
   </ul>
 
-  <h3 class="text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">Manos</h3>
+  <h3 class="text-secondary text-lg font-semibold tracking-tight">Manos</h3>
 
   <div class="space-y-2">
     {
-      hands.map((hand, idx) => (
-        <div class="group flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4 dark:border-gray-800 dark:bg-gray-900">
-          <span class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium text-white group-odd:bg-green-700 group-even:bg-red-700 sm:h-8 sm:w-8 sm:text-sm">
+      hands.map((hand) => (
+        <div class="group bg-card flex items-start gap-3 rounded-lg border p-3 shadow-sm sm:gap-4 sm:p-4">
+          <span class="group-odd:bg-secondary group-even:bg-primary flex size-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium text-white sm:text-sm">
             {hand.rank}
           </span>
           <div class="flex-1">
-            <h3 class="mb-1 text-sm font-semibold text-gray-900 sm:text-base dark:text-white">{hand.name}</h3>
-            <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-300">{hand.description}</p>
+            <h3 class="mb-1 text-sm font-bold sm:text-base">{hand.name}</h3>
+            <p class="text-xs sm:text-sm">{hand.description}</p>
             {hand.tiebreak && (
-              <p class="mt-1 text-xs text-gray-600 sm:text-sm dark:text-gray-300">
-                <span class="font-medium text-gray-800 dark:text-gray-100">Desempate:</span> {hand.tiebreak}
+              <p class="mt-1 text-xs sm:text-sm">
+                <strong>Desempate:</strong> {hand.tiebreak}
               </p>
             )}
-            <div class="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div class="mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2">
               {hand.example.map((card) => (
                 <PokerCard rank={card.rank} suit={card.suit} muted={card.muted} />
               ))}
@@ -209,22 +205,20 @@ const hands: Hand[] = [
     }
   </div>
 
-  <h3 class="text-lg font-semibold tracking-tight text-red-700 dark:text-red-400">¿Qué es un Kicker?</h3>
+  <h3 class="text-primary text-lg font-semibold tracking-tight">¿Qué es un Kicker?</h3>
 
-  <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-    <p class="mb-4 text-sm text-gray-700 sm:mb-6 sm:text-base dark:text-gray-300">
+  <div class="bg-card text-card-foreground rounded-lg border p-4 shadow-sm">
+    <p class="mb-4 text-sm sm:mb-6 sm:text-base">
       Un <strong>kicker</strong> es una carta secundaria que se usa para desempatar cuando dos jugadores tienen la misma
       mano principal
     </p>
 
-    <h3 class="mb-3 text-base font-semibold text-gray-900 sm:mb-4 sm:text-lg dark:text-white">Ejemplo</h3>
+    <h3 class="mb-3 text-base font-semibold sm:mb-4 sm:text-lg">Ejemplo</h3>
 
-    <div class="space-y-4 text-gray-700 dark:text-gray-300">
+    <div class="space-y-4">
       <div class="grid grid-cols-2 gap-4 xl:grid-cols-3">
-        <div
-          class="col-span-full flex flex-col items-center gap-2 rounded border border-gray-200 bg-white p-2 xl:col-auto dark:border-gray-800 dark:bg-gray-900"
-        >
-          <p class="font-medium text-gray-900 dark:text-white">Mesa</p>
+        <div class="col-span-full flex flex-col items-center gap-2 rounded border p-2 xl:col-auto">
+          <p class="font-medium">Mesa</p>
           <div class="flex items-center justify-center gap-1">
             <PokerCard suit="club" rank="A" />
             <PokerCard suit="spade" rank="7" muted />
@@ -234,38 +228,34 @@ const hands: Hand[] = [
           </div>
         </div>
 
-        <div
-          class="flex flex-col items-center gap-2 rounded border border-gray-200 bg-white p-2 dark:border-gray-800 dark:bg-gray-900"
-        >
-          <p class="font-medium text-gray-900 dark:text-white">Jugador A</p>
+        <div class="flex flex-col items-center gap-2 rounded border p-2">
+          <p class="font-medium">Jugador A</p>
           <div class="flex items-center justify-center gap-1.5 text-base sm:text-lg">
             <PokerCard suit="spade" rank="A" />
             <PokerCard suit="diamond" rank="K" />
           </div>
-          <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-400">
+          <p class="text-xs sm:text-sm">
             Kicker: <strong>K</strong>
           </p>
         </div>
 
-        <div
-          class="flex flex-col items-center gap-2 rounded border border-gray-200 bg-white p-2 dark:border-gray-800 dark:bg-gray-900"
-        >
-          <p class="font-medium text-gray-900 dark:text-white">Jugador B</p>
+        <div class="flex flex-col items-center gap-2 rounded border p-2">
+          <p class="font-medium">Jugador B</p>
           <div class="flex items-center justify-center gap-1.5 text-base sm:text-lg">
             <PokerCard suit="heart" rank="A" />
             <PokerCard suit="club" rank="Q" />
           </div>
-          <p class="text-xs text-gray-600 sm:text-sm dark:text-gray-400">
+          <p class="text-xs sm:text-sm">
             Kicker: <strong>Q</strong>
           </p>
         </div>
       </div>
 
-      <div class="rounded border-l-4 border-green-500 bg-gray-50 p-3 sm:p-4 dark:border-green-600 dark:bg-gray-900/60">
-        <p class="text-sm text-gray-700 dark:text-gray-300">
+      <div class="border-secondary bg-background/60 rounded border-l-4 p-3 sm:p-4">
+        <p class="text-sm">
           Ambos jugadores tienen una pareja de ases, pero la carta lateral (kicker) más alta determina al ganador
         </p>
-        <p class="mt-2 text-base font-semibold text-gray-900 dark:text-white">Resultado: Gana el Jugador A (K > Q)</p>
+        <p class="mt-2 text-base font-semibold">Resultado: Gana el Jugador A (K > Q)</p>
       </div>
     </div>
   </div>

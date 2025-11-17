@@ -9,7 +9,12 @@ const stages = [
   {
     num: 2,
     title: 'Ciegas',
-    details: ['El botón determina las posiciones', 'Ciega grande = apuesta completa', 'Ciega pequeña = media apuesta'],
+    details: [
+      'El botón determina las posiciones',
+      'Grande < Pequeña < Repartidor',
+      'Ciega grande = apuesta completa',
+      'Ciega pequeña = media apuesta',
+    ],
   },
   {
     num: 3,
@@ -36,29 +41,27 @@ const stages = [
 ---
 
 <section class="flex flex-col gap-4" id="stages">
-  <h2 class="text-xl font-semibold tracking-tight text-green-700 dark:text-green-400">Fases del Juego</h2>
-  <div class="overflow-x-hidden">
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {
-        stages.map((stage) => (
-          <div class="group flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-colors dark:border-gray-800 dark:bg-gray-900">
-            <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium text-white group-odd:bg-green-700 group-even:bg-red-700 sm:text-sm">
-              {stage.num}
-            </span>
-            <div class="flex-1">
-              <h3 class="mb-1 text-sm font-semibold text-gray-900 dark:text-white">{stage.title}</h3>
-              <ul class="space-y-1 text-xs text-gray-700 dark:text-gray-300">
-                {stage.details.map((item) => (
-                  <li class="flex items-start gap-2">
-                    <Dot class="mt-0.5 size-4 text-gray-400 dark:text-gray-500" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+  <h2 class="text-primary text-xl font-semibold tracking-tight">Fases del Juego</h2>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {
+      stages.map((stage) => (
+        <div class="bg-card text-card-foreground group flex items-start gap-4 rounded-xl border p-4 py-6 shadow-sm">
+          <span class="group-odd:bg-secondary group-even:bg-primary group-even:text-secondary-foreground group-odd:text-primary-foreground mt-0.5 flex size-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-medium sm:text-sm">
+            {stage.num}
+          </span>
+          <div class="flex-1">
+            <h3 class="mb-1 text-sm font-semibold">{stage.title}</h3>
+            <ul class="text-muted-foreground space-y-1 text-xs">
+              {stage.details.map((item) => (
+                <li class="flex items-start gap-2">
+                  <Dot class="text-muted-foreground mt-0.5 size-4" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        ))
-      }
-    </div>
+        </div>
+      ))
+    }
   </div>
 </section>
